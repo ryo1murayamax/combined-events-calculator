@@ -12,12 +12,12 @@
    PICTURE: 黄色いLED数字の総得点ボードが入力表の横で刻々と増える。
    COLOUR and TYPE: トラックの赤（タータン）、黒いボード、LEDの黄色。Barlow Condensed＋Noto Sans JP。
    LAYOUT: 赤い帯に種目選択、左に記録用紙（表）、右にスコアボード。600px未満は縦積み。 */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#131212);--ink:light-dark(#17130f,#f1ece6);--mute:light-dark(#6d655e,#a59d95);--line:light-dark(#e6ded6,#2c2826);--red:light-dark(#b8321f,#8f2617);--board:#161311;--led:#ffd23f;--soft:light-dark(#faf6f2,#1b1918)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131212);--ink:light-dark(#17130f,#f1ece6);--mute:light-dark(#6d655e,#a59d95);--line:light-dark(#e6ded6,#2c2826);--red:light-dark(#b8321f,#8f2617);--board:#161311;--warn:light-dark(#c0281b,#ff6b5a);--led:#ffd23f;--soft:light-dark(#faf6f2,#1b1918)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
 .num{font-family:"Barlow Condensed","Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
-header{background:var(--red);color:#fff;padding:24px max(5vw,16px) 0;background-image:repeating-linear-gradient(90deg,transparent 0 118px,rgba(255,255,255,.13) 118px 120px)}
+header{transition:background-color .35s;background-color:var(--red);color:#fff;padding:24px max(5vw,16px) 0;background-image:repeating-linear-gradient(90deg,transparent 0 118px,rgba(255,255,255,.13) 118px 120px)}
 h1{margin:0 0 4px;font-size:clamp(26px,4vw,38px);line-height:1.1;font-weight:900}
 header p{margin:0 0 18px;opacity:.85;font-size:14px}
 .tabs{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory}
@@ -32,8 +32,8 @@ input{font:16px "Noto Sans JP",sans-serif;width:100%;min-height:44px;padding:8px
 input.rec,input.wind{display:block;margin-left:auto}
 input.rec{font:600 22px "Barlow Condensed",sans-serif;text-align:right;max-width:150px}
 input.wind{font:600 16px "Barlow Condensed",sans-serif;text-align:right;max-width:150px;min-height:36px;padding:4px 10px;margin-top:6px}
-.wl{display:block;font-size:12px;color:var(--mute);text-align:right;margin-top:2px}.wl.ng{color:var(--red);font-weight:700}
-input.bad{border-color:var(--red)}
+.wl{display:block;font-size:12px;color:var(--mute);text-align:right;margin-top:2px}.wl.ng{color:var(--warn);font-weight:700}
+input.bad{border-color:var(--warn)}
 table{width:100%;border-collapse:collapse}
 th{font-size:12px;color:var(--mute);font-weight:400;text-align:right;padding:6px 8px;border-bottom:2px solid var(--ink)}
 th:nth-child(2){text-align:left}
@@ -72,7 +72,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .site::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--led)}
 .site:hover{background:var(--red)}.site:focus-visible{outline:3px solid var(--led);outline-offset:2px}
 main{padding-bottom:96px}
-@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+@media(prefers-reduced-motion:reduce){.bar i,header{transition:none}}
 </style>
 </head>
 <body>
@@ -138,11 +138,11 @@ const E={
  wJT:{n:'やり投',t:'throw',A:15.9803,B:3.8,C:1.04,ph:'40.00'}
 };
 const G=[
- {id:'dec',n:'十種競技',s:'男子',ev:['m100','mLJ','mSP','mHJ','m400','m110h','mDT','mPV','mJT','m1500'],d1:5},
- {id:'hep',n:'七種競技',s:'女子',ev:['w100h','wHJ','wSP','w200','wLJ','wJT','w800'],d1:4},
- {id:'oct',n:'八種競技',s:'男子・高校',ev:['m100','mLJ','mSP','m400','m110h','mJT','mHJ','m1500'],d1:4},
- {id:'mq',n:'四種競技',s:'男子・中学',ev:['m110h','mSP','mHJ','m400'],d1:0},
- {id:'wq',n:'四種競技',s:'女子・中学',ev:['w100h','wHJ','wSP','w200'],d1:0}
+ {id:'dec',c:['#b8321f','#8f2617'],n:'十種競技',s:'男子',ev:['m100','mLJ','mSP','mHJ','m400','m110h','mDT','mPV','mJT','m1500'],d1:5},
+ {id:'hep',c:['#b0284f','#8a1f3e'],n:'七種競技',s:'女子',ev:['w100h','wHJ','wSP','w200','wLJ','wJT','w800'],d1:4},
+ {id:'oct',c:['#c2561a','#96420f'],n:'八種競技',s:'男子・高校',ev:['m100','mLJ','mSP','m400','m110h','mJT','mHJ','m1500'],d1:4},
+ {id:'mq',c:['#1f5f9e','#174a7a'],n:'四種競技',s:'男子・中学',ev:['m110h','mSP','mHJ','m400'],d1:0},
+ {id:'wq',c:['#127566','#0e5a4e'],n:'四種競技',s:'女子・中学',ev:['w100h','wHJ','wSP','w200'],d1:0}
 ];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -223,7 +223,7 @@ function paint(){
   const warn=t.miss?`<br><span style="font-size:12px;opacity:.75">※未入力${t.miss}種目は0点として計算</span>`:'';
   nd.innerHTML=msg+warn;b.innerHTML=`目標 ${t.g}点まで<br>`+msg+warn;
 }
-function setG(id){cur=G.find(g=>g.id===id)||G[0];st._g=cur.id;keep();tabs();rows();paint()}
+function setG(id){cur=G.find(g=>g.id===id)||G[0];document.documentElement.style.setProperty('--red',`light-dark(${cur.c[0]},${cur.c[1]})`);st._g=cur.id;keep();tabs();rows();paint()}
 
 $('tabs').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)setG(b.dataset.id)});
 $('rows').addEventListener('input',ev=>{const t=ev.target,s=S();if(t.id==='goal')s.goal=t.value;else if(t.dataset.i!=null)s.rec[+t.dataset.i]=t.value;else if(t.dataset.w!=null)s.wind[+t.dataset.w]=t.value;keep();paint()});
@@ -239,7 +239,7 @@ async function draw(){
   const H=250+90+n*RH+(cur.d1?2*52:0)+300+(R.tg?150:0)+70;
   const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
   x.fillStyle='#fff';x.fillRect(0,0,W,H);
-  x.fillStyle='#b8321f';x.fillRect(0,0,W,250);
+  x.fillStyle=cur.c[0];x.fillRect(0,0,W,250);
   x.fillStyle='rgba(255,255,255,.12)';for(let i=118;i<W;i+=120)x.fillRect(i,0,2,250);
   x.fillStyle='#fff';x.font=`900 58px ${F}`;x.fillText(cur.n+'（'+cur.s+'）',P,104);
   x.font=`400 30px ${F}`;x.fillText([st.who,st.meet].filter(Boolean).join('　')||'得点記録',P,160,W-2*P);
@@ -253,7 +253,7 @@ async function draw(){
       x.textAlign='right';x.fillStyle='#17130f';x.font=`800 30px ${N}`;x.fillText((i?R.sum-R.d1:R.d1)+'点',cx.cum,y+33);y+=52}
     const by=y+RH;x.textAlign='left';x.fillStyle='#a59d95';x.font=`600 26px ${N}`;x.fillText(String(i+1),P+4,by-28);
     x.fillStyle='#17130f';x.font=`700 30px ${F}`;x.fillText(o.e.n,cx.ev,by-30);
-    x.fillStyle='#e6ded6';x.fillRect(cx.ev,by-16,300,5);if(o.p){x.fillStyle='#b8321f';x.fillRect(cx.ev,by-16,Math.min(300,o.p/1200*300),5)}
+    x.fillStyle='#e6ded6';x.fillRect(cx.ev,by-16,300,5);if(o.p){x.fillStyle=cur.c[0];x.fillRect(cx.ev,by-16,Math.min(300,o.p/1200*300),5)}
     x.textAlign='right';const ok=o.v!=null&&!isNaN(o.v);
     x.fillStyle='#17130f';x.font=`600 38px ${N}`;x.fillText(ok?fmtRec(o.e,o.v):'—',cx.rec,by-28);
     if(o.e.w&&o.w!=null&&!isNaN(o.w)){x.font=`600 22px ${N}`;x.fillStyle=o.w>4?'#b8321f':'#6d655e';x.fillText('風 '+fW(o.w)+(o.w>4?' 非公認':''),cx.rec,by-4)}
@@ -270,7 +270,7 @@ async function draw(){
     x.textAlign='left';x.fillStyle='#f4efe6';x.font=`400 26px ${F}`;x.fillText('目標 '+t.g+'点'+(t.miss?'（未入力'+t.miss+'種目は0点）':''),P+36,yy+30);
     x.font=`700 34px ${F}`;x.fillStyle='#ffd23f';
     x.fillText(t.r.ok?'最終種目の前に到達済み':t.r.no?'最終種目では届かない得点':t.e.n+' を '+t.r.txt+(t.e.t==='run'?' 以内':' 以上')+'（'+t.P+'点）',P+36,yy+84,W-2*P-72)}
-  x.textAlign='right';x.fillStyle='#a59d95';x.font=`400 18px ${F}`;x.fillText('World Athletics 混成競技得点表の計算式による',W-P,H-28);x.textAlign='left';x.fillStyle='#b8321f';x.font=`700 20px ${F}`;x.fillText('konseilab.com',P,H-28);
+  x.textAlign='right';x.fillStyle='#a59d95';x.font=`400 18px ${F}`;x.fillText('World Athletics 混成競技得点表の計算式による',W-P,H-28);x.textAlign='left';x.fillStyle=cur.c[0];x.font=`700 20px ${F}`;x.fillText('konseilab.com',P,H-28);
   return c;
 }
 let dl=null;try{window.claude?.use?.('downloads').then(d=>{dl=d}).catch(()=>{})}catch(e){}
