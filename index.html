@@ -35,9 +35,9 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:32px;p
 .meta label,.opt{font-size:13px;color:var(--mute)}
 input{font:16px "Noto Sans JP",sans-serif;width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 input.rec,input.wind{display:block;margin-left:auto}
-input.rec{font:600 22px "Barlow Condensed",sans-serif;text-align:right;max-width:150px}
-input.wind{font:600 16px "Barlow Condensed",sans-serif;text-align:right;max-width:150px;min-height:36px;padding:4px 10px;margin-top:6px}
-.wl{display:block;font-size:12px;color:var(--mute);text-align:right;margin-top:2px}.wl.ng{color:var(--warn);font-weight:700}
+input.rec{font:600 22px "Barlow Condensed",sans-serif;text-align:left;max-width:150px}
+input.wind{font:600 16px "Barlow Condensed",sans-serif;text-align:left;max-width:150px;min-height:36px;padding:4px 10px;margin-top:6px}
+.wl:empty{display:none}.wl{white-space:nowrap;display:block;font-size:12px;color:var(--mute);text-align:right;margin-top:2px}.wl.ng{color:var(--warn);font-weight:700}
 input.bad{border-color:var(--warn)}
 table{width:100%;border-collapse:collapse}
 th{font-size:12px;color:var(--mute);font-weight:400;text-align:right;padding:6px 8px;border-bottom:2px solid var(--ink)}
@@ -53,7 +53,7 @@ tr.day td{background:var(--soft);text-align:left;font-size:13px;font-weight:700;
 tr.day b{float:right;font:800 18px "Barlow Condensed",sans-serif;color:var(--ink)}
 tr.goal td{background:light-dark(#fff8dc,#2a2412);text-align:left;border-top:2px solid var(--led);border-bottom:2px solid var(--led)}
 .goalin{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
-.goalin input{max-width:150px;font:600 22px "Barlow Condensed",sans-serif;text-align:right}
+.goalin input{max-width:150px;font:600 22px "Barlow Condensed",sans-serif;text-align:left}
 .need{font-size:14px}.need strong{font:800 30px "Barlow Condensed",sans-serif;margin:0 4px}
 .side{position:sticky;top:16px;align-self:start;display:grid;gap:14px}
 .board{background:var(--board);color:#f4efe6;border-radius:16px;padding:22px 24px;box-shadow:0 18px 40px -20px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08)}
@@ -155,7 +155,7 @@ ja:{title:'混成競技 得点計算',lead:'記録を入れるとその場で得
 ex:'入力例：100m「10.85」、1500m「4:32.15」または「4.32.15」、跳躍・投てき「7.25」（m）。走高跳・走幅跳・棒高跳は「725」のようにcmでも可。風速は短距離・ハードル・走幅跳に「+1.2」「-0.5」のように入力（得点には影響しません。混成競技では+4.0 m/sを超えると記録が非公認）。',
 src:'得点はWorld Athletics混成競技得点表の計算式によります（男子種目は十種競技、女子種目は七種競技の係数）。八種・四種競技も日本陸連の規定どおり同じ係数を使います。風速・用器具の規格は記録の有効性に関わりますが、得点計算には影響しません。',
 hand:'手動計時（100m・200m・ハードルに＋0.24秒、400mに＋0.14秒して計算）',save:'結果を画像で保存（PNG）',clear:'この種目の記録をクリア',dlgT:'保存用画像',dlgDl:'ダウンロード',dlgClose:'閉じる',imgAlt:'得点の一覧画像',
-pts:p=>p+'点',ptsU:'点',total:'総得点',day1:'1日目',day2:'2日目',goal:'目標総得点',goalPh:'例 6000',sec:'秒',bad:'読み取れません',windBad:'風速を読み取れません',windUnit:'風速 m/s',windOver:' m/s　+4.0超（記録は非公認）',windPh:'風 +1.2',windImg:'風 ',nonLegal:' 非公認',conv:'換算 ',
+pts:p=>p+'点',ptsU:'点',total:'総得点',day1:'1日目',day2:'2日目',goal:'目標総得点',goalPh:'例 6000',sec:'秒',bad:'読み取れません',windBad:'風速を読み取れません',windUnit:'風速 m/s',windOver:'+4.0超・記録は非公認',windPh:'風 +1.2 m/s',windImg:'風 ',nonLegal:' 非公認',conv:'換算 ',
 recLabel:n=>n+'の記録',windLabel:n=>n+'の風速（m/s）',needHint:n=>`目標を入れると最終種目（${n}）の必要記録を表示します`,
 reached:g=>`最終種目の前で<strong>${g}</strong>点に到達済み`,cant:(P,n)=>`必要 ${P}点：${n}では届かない得点です`,
 needMsg:(n,x,run,P)=>`${n}を<strong>${x}</strong>${run?'以内':'以上'}（${P}点）`,handNeed:x=>`<br>手動計時なら ${x} 以内`,
@@ -169,7 +169,7 @@ en:{title:'Combined Events Score Calculator',lead:'Enter each mark to see its po
 ex:'Examples: 100m "10.85"; 1500m "4:32.15" or "4.32.15"; jumps and throws "7.25" (m). Long jump, high jump and pole vault also accept centimetres, e.g. "725". Enter wind for sprints, hurdles and long jump as "+1.2" or "-0.5". Wind does not affect points; in combined events, a mark with wind over +4.0 m/s is not valid for records.',
 src:'Points are calculated with the World Athletics Combined Events Scoring Tables formulas (decathlon coefficients for men\'s events, heptathlon coefficients for women\'s events). The octathlon and tetrathlon use the same coefficients under JAAF rules. Wind and implement specifications affect whether a mark is valid, not how it is scored.',
 hand:'Hand timing (adds 0.24 s to 100m, 200m and hurdles, and 0.14 s to 400m)',save:'Save results as image (PNG)',clear:'Clear marks for this competition',dlgT:'Image to save',dlgDl:'Download',dlgClose:'Close',imgAlt:'Score sheet image',
-pts:p=>p+' pts',ptsU:'pts',total:'Total score',day1:'Day 1',day2:'Day 2',goal:'Target total',goalPh:'e.g. 6000',sec:'s',bad:'Cannot read this mark',windBad:'Cannot read wind',windUnit:'Wind m/s',windOver:' m/s — over +4.0, not valid for records',windPh:'Wind +1.2',windImg:'Wind ',nonLegal:' (not valid)',conv:'Adjusted ',
+pts:p=>p+' pts',ptsU:'pts',total:'Total score',day1:'Day 1',day2:'Day 2',goal:'Target total',goalPh:'e.g. 6000',sec:'s',bad:'Cannot read this mark',windBad:'Cannot read wind',windUnit:'Wind m/s',windOver:'Over +4.0: not valid',windPh:'Wind +1.2 m/s',windImg:'Wind ',nonLegal:' (not valid)',conv:'Adjusted ',
 recLabel:n=>n+' mark',windLabel:n=>n+' wind (m/s)',needHint:n=>`Enter a target to see the mark needed in the final event (${n})`,
 reached:g=>`<strong>${g}</strong> pts already reached before the final event`,cant:(P,n)=>`${P} pts needed: not reachable in the ${n}`,
 needMsg:(n,x,run,P)=>`${n}: <strong>${x}</strong> or ${run?'faster':'farther'} (${P} pts)`,handNeed:x=>`<br>Hand-timed: ${x} or faster`,
@@ -245,7 +245,7 @@ function paint(){
   R.out.forEach((o,i)=>{
     $('p'+i).textContent=o.p==null?'–':o.p;$('c'+i).textContent=o.cum==null?'–':o.cum;
     $('r'+i).classList.toggle('bad',Number.isNaN(o.v));
-    if(o.e.w){const l=$('wl'+i),bad=Number.isNaN(o.w);$('w'+i).classList.toggle('bad',bad);l.className='wl'+(bad||o.w>4?' ng':'');l.textContent=bad?T.windBad:o.w==null?T.windUnit:o.w>4?fW(o.w)+T.windOver:fW(o.w)+' m/s'}
+    if(o.e.w){const l=$('wl'+i),bad=Number.isNaN(o.w);$('w'+i).classList.toggle('bad',bad);l.className='wl'+(bad||o.w>4?' ng':'');l.textContent=bad?T.windBad:o.w!=null&&o.w>4?T.windOver:''}
     $('sub'+i).textContent=Number.isNaN(o.v)?T.bad:o.v!=null&&o.e.t==='run'&&hand()&&o.e.h?T.conv+fmtT(adj(o.e,o.v)):o.v!=null?fmtRec(o.e,o.v):(o.e.t==='run'?T.sec:'m');
   });
   $('total').innerHTML=R.sum+'<small>'+T.ptsU+'</small>';
