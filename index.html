@@ -18,6 +18,11 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
 .num{font-family:"Barlow Condensed","Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
 header{transition:background-color .35s;background-color:var(--red);color:#fff;padding:24px max(5vw,16px) 0;background-image:repeating-linear-gradient(90deg,transparent 0 118px,rgba(255,255,255,.13) 118px 120px)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.top h1{flex:1}
+.lang{display:flex;gap:4px;padding:3px;border-radius:999px;background:rgba(0,0,0,.22);flex:none}
+.lang button{font:700 14px "Noto Sans JP",sans-serif;border:0;border-radius:999px;min-height:36px;padding:6px 14px;background:transparent;color:#fff;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:#17130f}
+.lang button:focus-visible{outline:3px solid var(--led);outline-offset:2px}
 h1{margin:0 0 4px;font-size:clamp(26px,4vw,38px);line-height:1.1;font-weight:900}
 header p{margin:0 0 18px;opacity:.85;font-size:14px}
 .tabs{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory}
@@ -67,7 +72,7 @@ dialog{border:0;border-radius:14px;padding:16px;max-width:min(560px,94vw);backgr
 dialog img{width:100%;border-radius:8px;display:block;margin:10px 0}
 dialog::backdrop{background:rgba(0,0,0,.6)}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}.side{position:static;order:-1}.meta{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.meta label:first-child{grid-column:1/-1}}
-@media(max-width:600px){input.rec,input.wind{max-width:112px}input.rec{font-size:20px}td{padding:7px 4px}td.pt{font-size:22px;width:52px}td.cum{width:52px;font-size:16px}td.no{display:none}th:first-child{display:none}.total{font-size:76px}}
+@media(max-width:600px){h1{font-size:23px}.lang button{padding:6px 10px;font-size:13px}input.rec,input.wind{max-width:112px}input.rec{font-size:20px}td{padding:7px 4px}td.pt{font-size:22px;width:52px}td.cum{width:52px;font-size:16px}td.no{display:none}th:first-child{display:none}.total{font-size:76px}}
 .site{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:5;display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px 8px 12px;border-radius:999px;background:var(--board);color:#f4efe6;text-decoration:none;font-size:14px;font-weight:700;box-shadow:0 10px 24px -10px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.12)}
 .site::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--led)}
 .site:hover{background:var(--red)}.site:focus-visible{outline:3px solid var(--led);outline-offset:2px}
@@ -77,42 +82,42 @@ main{padding-bottom:96px}
 </head>
 <body>
 <header>
-  <h1>混成競技 得点計算</h1>
-  <p>記録を入れるとその場で得点と累計が出ます。表の最後で目標総得点を入れると、最終種目に必要な記録を逆算します。</p>
+  <div class="top"><h1 data-t="title">混成競技 得点計算</h1><div class="lang" role="group" aria-label="Language"><button type="button" data-l="ja" aria-pressed="true">日本語</button><button type="button" data-l="en" aria-pressed="false">English</button></div></div>
+  <p data-t="lead"></p>
   <div class="tabs" role="tablist" id="tabs"></div>
 </header>
 <main>
   <section>
     <div class="meta">
-      <label>選手名<input id="who" autocomplete="off" placeholder="例：陸上 太郎"></label>
-      <label>大会名<input id="meet" autocomplete="off" placeholder="例：県選手権"></label>
-      <label>日付<input id="date" type="date"></label>
+      <label><span data-t="who"></span><input id="who" autocomplete="off" data-ph="whoPh"></label>
+      <label><span data-t="meet"></span><input id="meet" autocomplete="off" data-ph="meetPh"></label>
+      <label><span data-t="date"></span><input id="date" type="date"></label>
     </div>
     <table>
-      <thead><tr><th>#</th><th>種目</th><th>記録</th><th>得点</th><th>累計</th></tr></thead>
+      <thead><tr><th>#</th><th data-t="thEv"></th><th data-t="thRec"></th><th data-t="thPt"></th><th data-t="thCum"></th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
-    <p class="note" style="margin-top:14px">入力例：100m「10.85」、1500m「4:32.15」または「4.32.15」、跳躍・投てき「7.25」（m）。走高跳・走幅跳・棒高跳は「725」のようにcmでも可。風速は短距離・ハードル・走幅跳に「+1.2」「-0.5」のように入力（得点には影響しません。混成競技では+4.0 m/sを超えると記録が非公認）。</p>
-    <p class="note" style="margin-top:8px">得点はWorld Athletics混成競技得点表の計算式によります（男子種目は十種競技、女子種目は七種競技の係数）。八種・四種競技も日本陸連の規定どおり同じ係数を使います。風速・用器具の規格は記録の有効性に関わりますが、得点計算には影響しません。</p>
+    <p class="note" style="margin-top:14px" data-t="ex"></p>
+    <p class="note" style="margin-top:8px" data-t="src"></p>
   </section>
   <aside class="side">
     <div class="board" aria-live="polite">
-      <div class="lbl" id="bname">十種競技 総得点</div>
+      <div class="lbl" id="bname"></div>
       <div class="total num" id="total">0<small>点</small></div>
       <div class="days" id="days"></div>
       <div class="tg" id="btg" hidden></div>
     </div>
-    <label class="opt"><input type="checkbox" id="hand">手動計時（100m・200m・ハードルに＋0.24秒、400mに＋0.14秒して計算）</label>
-    <button class="btn" id="save">結果を画像で保存（PNG）</button>
-    <button class="btn ghost" id="clear">この種目の記録をクリア</button>
+    <label class="opt"><input type="checkbox" id="hand"><span data-t="hand"></span></label>
+    <button class="btn" id="save" data-t="save"></button>
+    <button class="btn ghost" id="clear" data-t="clear"></button>
     <p id="msg" role="status"></p>
   </aside>
 </main>
 <dialog id="dlg">
-  <strong>保存用画像</strong>
-  <p class="note" id="dlgnote">画像を長押し（右クリック）して保存できます。</p>
-  <img id="dlgimg" alt="得点の一覧画像">
-  <div style="display:flex;gap:10px"><button class="btn" id="dlgsave">ダウンロード</button><button class="btn ghost" id="dlgclose">閉じる</button></div>
+  <strong data-t="dlgT"></strong>
+  <p class="note" id="dlgnote"></p>
+  <img id="dlgimg" alt="">
+  <div style="display:flex;gap:10px"><button class="btn" id="dlgsave" data-t="dlgDl"></button><button class="btn ghost" id="dlgclose" data-t="dlgClose"></button></div>
 </dialog>
 <a class="site" href="http://konseilab.com/" target="_blank" rel="noopener">konseilab.com</a>
 <script>
@@ -123,27 +128,60 @@ const E={
  m400:{n:'400m',t:'run',A:1.53775,B:82,C:1.81,h:.14,ph:'49.50'},
  m110h:{n:'110mH',t:'run',w:1,A:5.74352,B:28.5,C:1.92,h:.24,ph:'14.60'},
  m1500:{n:'1500m',t:'run',A:.03768,B:480,C:1.85,h:0,ph:'4:35.00'},
- mLJ:{n:'走幅跳',t:'jump',w:1,A:.14354,B:220,C:1.4,ph:'7.00'},
- mHJ:{n:'走高跳',t:'jump',A:.8465,B:75,C:1.42,ph:'1.95'},
- mPV:{n:'棒高跳',t:'jump',A:.2797,B:100,C:1.35,ph:'4.50'},
- mSP:{n:'砲丸投',t:'throw',A:51.39,B:1.5,C:1.05,ph:'13.50'},
- mDT:{n:'円盤投',t:'throw',A:12.91,B:4,C:1.1,ph:'42.00'},
- mJT:{n:'やり投',t:'throw',A:10.14,B:7,C:1.08,ph:'58.00'},
+ mLJ:{n:'走幅跳',en:'Long Jump',t:'jump',w:1,A:.14354,B:220,C:1.4,ph:'7.00'},
+ mHJ:{n:'走高跳',en:'High Jump',t:'jump',A:.8465,B:75,C:1.42,ph:'1.95'},
+ mPV:{n:'棒高跳',en:'Pole Vault',t:'jump',A:.2797,B:100,C:1.35,ph:'4.50'},
+ mSP:{n:'砲丸投',en:'Shot Put',t:'throw',A:51.39,B:1.5,C:1.05,ph:'13.50'},
+ mDT:{n:'円盤投',en:'Discus',t:'throw',A:12.91,B:4,C:1.1,ph:'42.00'},
+ mJT:{n:'やり投',en:'Javelin',t:'throw',A:10.14,B:7,C:1.08,ph:'58.00'},
  w200:{n:'200m',t:'run',w:1,A:4.99087,B:42.5,C:1.81,h:.24,ph:'25.00'},
  w800:{n:'800m',t:'run',A:.11193,B:254,C:1.88,h:0,ph:'2:20.00'},
  w100h:{n:'100mH',t:'run',w:1,A:9.23076,B:26.7,C:1.835,h:.24,ph:'14.20'},
- wHJ:{n:'走高跳',t:'jump',A:1.84523,B:75,C:1.348,ph:'1.70'},
- wLJ:{n:'走幅跳',t:'jump',w:1,A:.188807,B:210,C:1.41,ph:'5.80'},
- wSP:{n:'砲丸投',t:'throw',A:56.0211,B:1.5,C:1.05,ph:'12.00'},
- wJT:{n:'やり投',t:'throw',A:15.9803,B:3.8,C:1.04,ph:'40.00'}
+ wHJ:{n:'走高跳',en:'High Jump',t:'jump',A:1.84523,B:75,C:1.348,ph:'1.70'},
+ wLJ:{n:'走幅跳',en:'Long Jump',t:'jump',w:1,A:.188807,B:210,C:1.41,ph:'5.80'},
+ wSP:{n:'砲丸投',en:'Shot Put',t:'throw',A:56.0211,B:1.5,C:1.05,ph:'12.00'},
+ wJT:{n:'やり投',en:'Javelin',t:'throw',A:15.9803,B:3.8,C:1.04,ph:'40.00'}
 };
 const G=[
- {id:'dec',c:['#b8321f','#8f2617'],n:'十種競技',s:'男子',ev:['m100','mLJ','mSP','mHJ','m400','m110h','mDT','mPV','mJT','m1500'],d1:5},
- {id:'hep',c:['#b0284f','#8a1f3e'],n:'七種競技',s:'女子',ev:['w100h','wHJ','wSP','w200','wLJ','wJT','w800'],d1:4},
- {id:'oct',c:['#c2561a','#96420f'],n:'八種競技',s:'男子・高校',ev:['m100','mLJ','mSP','m400','m110h','mJT','mHJ','m1500'],d1:4},
- {id:'mq',c:['#1f5f9e','#174a7a'],n:'四種競技',s:'男子・中学',ev:['m110h','mSP','mHJ','m400'],d1:0},
- {id:'wq',c:['#127566','#0e5a4e'],n:'四種競技',s:'女子・中学',ev:['w100h','wHJ','wSP','w200'],d1:0}
+ {id:'dec',en:'Decathlon',es:'Men',c:['#b8321f','#8f2617'],n:'十種競技',s:'男子',ev:['m100','mLJ','mSP','mHJ','m400','m110h','mDT','mPV','mJT','m1500'],d1:5},
+ {id:'hep',en:'Heptathlon',es:'Women',c:['#b0284f','#8a1f3e'],n:'七種競技',s:'女子',ev:['w100h','wHJ','wSP','w200','wLJ','wJT','w800'],d1:4},
+ {id:'oct',en:'Octathlon',es:'Men · High school',c:['#c2561a','#96420f'],n:'八種競技',s:'男子・高校',ev:['m100','mLJ','mSP','m400','m110h','mJT','mHJ','m1500'],d1:4},
+ {id:'mq',en:'Tetrathlon',es:'Boys · Junior high',c:['#1f5f9e','#174a7a'],n:'四種競技',s:'男子・中学',ev:['m110h','mSP','mHJ','m400'],d1:0},
+ {id:'wq',en:'Tetrathlon',es:'Girls · Junior high',c:['#127566','#0e5a4e'],n:'四種競技',s:'女子・中学',ev:['w100h','wHJ','wSP','w200'],d1:0}
 ];
+
+const I={
+ja:{title:'混成競技 得点計算',lead:'記録を入れるとその場で得点と累計が出ます。表の最後で目標総得点を入れると、最終種目に必要な記録を逆算します。',who:'選手名',whoPh:'例：陸上 太郎',meet:'大会名',meetPh:'例：県選手権',date:'日付',thEv:'種目',thRec:'記録',thPt:'得点',thCum:'累計',
+ex:'入力例：100m「10.85」、1500m「4:32.15」または「4.32.15」、跳躍・投てき「7.25」（m）。走高跳・走幅跳・棒高跳は「725」のようにcmでも可。風速は短距離・ハードル・走幅跳に「+1.2」「-0.5」のように入力（得点には影響しません。混成競技では+4.0 m/sを超えると記録が非公認）。',
+src:'得点はWorld Athletics混成競技得点表の計算式によります（男子種目は十種競技、女子種目は七種競技の係数）。八種・四種競技も日本陸連の規定どおり同じ係数を使います。風速・用器具の規格は記録の有効性に関わりますが、得点計算には影響しません。',
+hand:'手動計時（100m・200m・ハードルに＋0.24秒、400mに＋0.14秒して計算）',save:'結果を画像で保存（PNG）',clear:'この種目の記録をクリア',dlgT:'保存用画像',dlgDl:'ダウンロード',dlgClose:'閉じる',imgAlt:'得点の一覧画像',
+pts:p=>p+'点',ptsU:'点',total:'総得点',day1:'1日目',day2:'2日目',goal:'目標総得点',goalPh:'例 6000',sec:'秒',bad:'読み取れません',windBad:'風速を読み取れません',windUnit:'風速 m/s',windOver:' m/s　+4.0超（記録は非公認）',windPh:'風 +1.2',windImg:'風 ',nonLegal:' 非公認',conv:'換算 ',
+recLabel:n=>n+'の記録',windLabel:n=>n+'の風速（m/s）',needHint:n=>`目標を入れると最終種目（${n}）の必要記録を表示します`,
+reached:g=>`最終種目の前で<strong>${g}</strong>点に到達済み`,cant:(P,n)=>`必要 ${P}点：${n}では届かない得点です`,
+needMsg:(n,x,run,P)=>`${n}を<strong>${x}</strong>${run?'以内':'以上'}（${P}点）`,handNeed:x=>`<br>手動計時なら ${x} 以内`,
+miss:m=>`※未入力${m}種目は0点として計算`,toGoal:g=>`目標 ${g}点まで<br>`,cleared:n=>n+'の記録をクリアしました',
+board:(n,s)=>n+'（'+s+'） 総得点',imgTitle:(n,s)=>n+'（'+s+'）',imgRec:'得点記録',imgHand:'　手動計時換算あり',
+imgGoal:(g,m)=>'目標 '+g+'点'+(m?'（未入力'+m+'種目は0点）':''),imgReached:'最終種目の前に到達済み',imgCant:'最終種目では届かない得点',
+imgNeed:(n,x,run,P)=>n+' を '+x+(run?' 以内':' 以上')+'（'+P+'点）',imgSrc:'World Athletics 混成競技得点表の計算式による',
+saved:'画像を保存しました',declined:'保存をキャンセルしました',noSave:'ここでは保存できません。画像を長押し（右クリック）して保存してください',
+dl1:'「ダウンロード」で保存できます。画像の長押し（右クリック）でも保存できます。',dl2:'画像を長押し（右クリック）して保存してください。'},
+en:{title:'Combined Events Score Calculator',lead:'Enter each mark to see its points and running total instantly. Enter a target total at the end of the table to work out the mark needed in the final event.',who:'Athlete',whoPh:'e.g. Taro Rikujo',meet:'Competition',meetPh:'e.g. Prefectural Championships',date:'Date',thEv:'Event',thRec:'Mark',thPt:'Points',thCum:'Total',
+ex:'Examples: 100m "10.85"; 1500m "4:32.15" or "4.32.15"; jumps and throws "7.25" (m). Long jump, high jump and pole vault also accept centimetres, e.g. "725". Enter wind for sprints, hurdles and long jump as "+1.2" or "-0.5". Wind does not affect points; in combined events, a mark with wind over +4.0 m/s is not valid for records.',
+src:'Points are calculated with the World Athletics Combined Events Scoring Tables formulas (decathlon coefficients for men\'s events, heptathlon coefficients for women\'s events). The octathlon and tetrathlon use the same coefficients under JAAF rules. Wind and implement specifications affect whether a mark is valid, not how it is scored.',
+hand:'Hand timing (adds 0.24 s to 100m, 200m and hurdles, and 0.14 s to 400m)',save:'Save results as image (PNG)',clear:'Clear marks for this competition',dlgT:'Image to save',dlgDl:'Download',dlgClose:'Close',imgAlt:'Score sheet image',
+pts:p=>p+' pts',ptsU:'pts',total:'Total score',day1:'Day 1',day2:'Day 2',goal:'Target total',goalPh:'e.g. 6000',sec:'s',bad:'Cannot read this mark',windBad:'Cannot read wind',windUnit:'Wind m/s',windOver:' m/s — over +4.0, not valid for records',windPh:'Wind +1.2',windImg:'Wind ',nonLegal:' (not valid)',conv:'Adjusted ',
+recLabel:n=>n+' mark',windLabel:n=>n+' wind (m/s)',needHint:n=>`Enter a target to see the mark needed in the final event (${n})`,
+reached:g=>`<strong>${g}</strong> pts already reached before the final event`,cant:(P,n)=>`${P} pts needed: not reachable in the ${n}`,
+needMsg:(n,x,run,P)=>`${n}: <strong>${x}</strong> or ${run?'faster':'farther'} (${P} pts)`,handNeed:x=>`<br>Hand-timed: ${x} or faster`,
+miss:m=>`* ${m} event${m>1?'s':''} not entered counted as 0`,toGoal:g=>`To reach ${g} pts<br>`,cleared:n=>'Cleared marks for '+n,
+board:(n,s)=>n+' ('+s+') total',imgTitle:(n,s)=>n+' ('+s+')',imgRec:'Score sheet',imgHand:'   Hand-timing conversion applied',
+imgGoal:(g,m)=>'Target '+g+' pts'+(m?' ('+m+' event'+(m>1?'s':'')+' not entered = 0)':''),imgReached:'Already reached before the final event',imgCant:'Not reachable in the final event',
+imgNeed:(n,x,run,P)=>n+': '+x+(run?' or faster':' or farther')+' ('+P+' pts)',imgSrc:'Calculated with the World Athletics Combined Events Scoring Tables formulas',
+saved:'Image saved',declined:'Save cancelled',noSave:'Saving is not available here. Long-press (or right-click) the image to save it.',
+dl1:'Press "Download" to save, or long-press (right-click) the image.',dl2:'Long-press (or right-click) the image to save it.'}
+};
+let L='ja',T=I.ja;
+const nm=e=>L==='en'&&e.en?e.en:e.n,gn=g=>L==='en'?g.en:g.n,gs=g=>L==='en'?g.es:g.s;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let cur=G[0],st={};
@@ -192,13 +230,13 @@ function calc(){
   return {out,sum,d1,tg};
 }
 
-function tabs(){$('tabs').innerHTML=G.map(g=>`<button role="tab" aria-selected="${g===cur}" data-id="${g.id}">${g.n}<small>${g.s}</small></button>`).join('')}
+function tabs(){$('tabs').innerHTML=G.map(g=>`<button role="tab" aria-selected="${g===cur}" data-id="${g.id}">${gn(g)}<small>${gs(g)}</small></button>`).join('')}
 function rows(){
   const s=S();let h='',gl='';
   cur.ev.forEach((k,i)=>{const e=E[k];
-    if(cur.d1&&(i===0||i===cur.d1))h+=`<tr class="day"><td colspan="5">${i===0?'1日目':'2日目'}<b id="dsub${i?2:1}"></b></td></tr>`;
-    if(i===cur.ev.length-1)gl=`<tr class="goal"><td colspan="5"><div class="goalin"><label for="goal" style="font-weight:700">目標総得点</label><input id="goal" inputmode="numeric" placeholder="例 6000" value="${esc(s.goal||'')}"><div class="need" id="need">目標を入れると最終種目（${e.n}）の必要記録を表示します</div></div></td></tr>`;
-    h+=`<tr><td class="no">${i+1}</td><td class="ev">${e.n}<small id="sub${i}">${e.t==='run'?'秒':'m'}</small><div class="bar"><i id="bar${i}"></i></div></td><td><input class="rec" id="r${i}" data-i="${i}" inputmode="decimal" autocomplete="off" placeholder="${e.ph}" value="${esc(s.rec[i]||'')}" aria-label="${e.n}の記録">${e.w?`<input class="wind" id="w${i}" data-w="${i}" inputmode="decimal" autocomplete="off" placeholder="風 +1.2" value="${esc(s.wind[i]||'')}" aria-label="${e.n}の風速（m/s）"><span class="wl" id="wl${i}"></span>`:''}</td><td class="pt num" id="p${i}">–</td><td class="cum" id="c${i}">–</td></tr>`;
+    if(cur.d1&&(i===0||i===cur.d1))h+=`<tr class="day"><td colspan="5">${i===0?T.day1:T.day2}<b id="dsub${i?2:1}"></b></td></tr>`;
+    if(i===cur.ev.length-1)gl=`<tr class="goal"><td colspan="5"><div class="goalin"><label for="goal" style="font-weight:700">${T.goal}</label><input id="goal" inputmode="numeric" placeholder="${T.goalPh}" value="${esc(s.goal||'')}"><div class="need" id="need"></div></div></td></tr>`;
+    h+=`<tr><td class="no">${i+1}</td><td class="ev">${nm(e)}<small id="sub${i}">${e.t==='run'?T.sec:'m'}</small><div class="bar"><i id="bar${i}"></i></div></td><td><input class="rec" id="r${i}" data-i="${i}" inputmode="decimal" autocomplete="off" placeholder="${e.ph}" value="${esc(s.rec[i]||'')}" aria-label="${T.recLabel(nm(e))}">${e.w?`<input class="wind" id="w${i}" data-w="${i}" inputmode="decimal" autocomplete="off" placeholder="${T.windPh}" value="${esc(s.wind[i]||'')}" aria-label="${T.windLabel(nm(e))}"><span class="wl" id="wl${i}"></span>`:''}</td><td class="pt num" id="p${i}">–</td><td class="cum" id="c${i}">–</td></tr>`;
   });
   $('rows').innerHTML=h+gl;
 }
@@ -208,29 +246,36 @@ function paint(){
     $('p'+i).textContent=o.p==null?'–':o.p;$('c'+i).textContent=o.cum==null?'–':o.cum;
     $('r'+i).classList.toggle('bad',Number.isNaN(o.v));
     $('bar'+i).style.width=o.p?Math.min(100,o.p/12)+'%':'0';
-    if(o.e.w){const l=$('wl'+i),bad=Number.isNaN(o.w);$('w'+i).classList.toggle('bad',bad);l.className='wl'+(bad||o.w>4?' ng':'');l.textContent=bad?'風速を読み取れません':o.w==null?'風速 m/s':o.w>4?fW(o.w)+' m/s　+4.0超（記録は非公認）':fW(o.w)+' m/s'}
-    $('sub'+i).textContent=Number.isNaN(o.v)?'読み取れません':o.v!=null&&o.e.t==='run'&&hand()&&o.e.h?'換算 '+fmtT(adj(o.e,o.v)):o.v!=null?fmtRec(o.e,o.v):(o.e.t==='run'?'秒':'m');
+    if(o.e.w){const l=$('wl'+i),bad=Number.isNaN(o.w);$('w'+i).classList.toggle('bad',bad);l.className='wl'+(bad||o.w>4?' ng':'');l.textContent=bad?T.windBad:o.w==null?T.windUnit:o.w>4?fW(o.w)+T.windOver:fW(o.w)+' m/s'}
+    $('sub'+i).textContent=Number.isNaN(o.v)?T.bad:o.v!=null&&o.e.t==='run'&&hand()&&o.e.h?T.conv+fmtT(adj(o.e,o.v)):o.v!=null?fmtRec(o.e,o.v):(o.e.t==='run'?T.sec:'m');
   });
-  $('total').innerHTML=R.sum+'<small>点</small>';
-  $('bname').textContent=cur.n+'（'+cur.s+'） 総得点';
-  if(cur.d1){$('dsub1').textContent=R.d1+'点';$('dsub2').textContent=(R.sum-R.d1)+'点';$('days').innerHTML=`<span>1日目<b>${R.d1}</b></span><span>2日目<b>${R.sum-R.d1}</b></span>`}else $('days').innerHTML='';
+  $('total').innerHTML=R.sum+'<small>'+T.ptsU+'</small>';
+  $('bname').textContent=T.board(gn(cur),gs(cur));
+  if(cur.d1){$('dsub1').textContent=T.pts(R.d1);$('dsub2').textContent=T.pts(R.sum-R.d1);$('days').innerHTML=`<span>${T.day1}<b>${R.d1}</b></span><span>${T.day2}<b>${R.sum-R.d1}</b></span>`}else $('days').innerHTML='';
   const b=$('btg'),nd=$('need'),t=R.tg;
-  if(!t){b.hidden=true;nd.innerHTML=`目標を入れると最終種目（${esc(E[cur.ev.at(-1)].n)}）の必要記録を表示します`;return}
+  if(!t){b.hidden=true;nd.innerHTML=esc(T.needHint(nm(E[cur.ev.at(-1)])));return}
   b.hidden=false;let msg;
-  if(t.r.ok)msg=`最終種目の前で<strong>${t.g}</strong>点に到達済み`;
-  else if(t.r.no)msg=`必要 ${t.P}点：${esc(t.e.n)}では届かない得点です`;
-  else msg=`${esc(t.e.n)}を<strong>${t.r.txt}</strong>${t.e.t==='run'?'以内':'以上'}（${t.P}点）`+(t.r.hand?`<br>手動計時なら ${t.r.hand} 以内`:'');
-  const warn=t.miss?`<br><span style="font-size:12px;opacity:.75">※未入力${t.miss}種目は0点として計算</span>`:'';
-  nd.innerHTML=msg+warn;b.innerHTML=`目標 ${t.g}点まで<br>`+msg+warn;
+  if(t.r.ok)msg=T.reached(t.g);
+  else if(t.r.no)msg=T.cant(t.P,esc(nm(t.e)));
+  else msg=T.needMsg(esc(nm(t.e)),t.r.txt,t.e.t==='run',t.P)+(t.r.hand?T.handNeed(t.r.hand):'');
+  const warn=t.miss?`<br><span style="font-size:12px;opacity:.75">${T.miss(t.miss)}</span>`:'';
+  nd.innerHTML=msg+warn;b.innerHTML=T.toGoal(t.g)+msg+warn;
 }
 function setG(id){cur=G.find(g=>g.id===id)||G[0];document.documentElement.style.setProperty('--red',`light-dark(${cur.c[0]},${cur.c[1]})`);st._g=cur.id;keep();tabs();rows();paint()}
 
+function setL(l){L=l==='en'?'en':'ja';T=I[L];st.lang=L;keep();
+  document.documentElement.lang=L;document.title=T.title;
+  document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=T[el.dataset.t]});
+  document.querySelectorAll('[data-ph]').forEach(el=>{el.placeholder=T[el.dataset.ph]});
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===L)));
+  $('msg').textContent='';tabs();rows();paint()}
+document.querySelector('.lang').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)setL(b.dataset.l)});
 $('tabs').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)setG(b.dataset.id)});
 $('rows').addEventListener('input',ev=>{const t=ev.target,s=S();if(t.id==='goal')s.goal=t.value;else if(t.dataset.i!=null)s.rec[+t.dataset.i]=t.value;else if(t.dataset.w!=null)s.wind[+t.dataset.w]=t.value;keep();paint()});
 $('rows').addEventListener('keydown',ev=>{if(ev.key!=='Enter')return;const ins=[...document.querySelectorAll('#rows input')],k=ins.indexOf(ev.target);if(ins[k+1])ins[k+1].focus()});
 ['who','meet','date'].forEach(k=>$(k).addEventListener('input',()=>{st[k]=$(k).value;keep()}));
 $('hand').addEventListener('change',()=>{st.hand=hand();keep();paint()});
-$('clear').addEventListener('click',()=>{st[cur.id]={rec:[],goal:'',wind:[]};keep();rows();paint();$('msg').textContent=cur.n+'の記録をクリアしました'});
+$('clear').addEventListener('click',()=>{st[cur.id]={rec:[],goal:'',wind:[]};keep();rows();paint();$('msg').textContent=T.cleared(gn(cur))});
 
 // ---- 画像 ----
 async function draw(){
@@ -241,49 +286,49 @@ async function draw(){
   x.fillStyle='#fff';x.fillRect(0,0,W,H);
   x.fillStyle=cur.c[0];x.fillRect(0,0,W,250);
   x.fillStyle='rgba(255,255,255,.12)';for(let i=118;i<W;i+=120)x.fillRect(i,0,2,250);
-  x.fillStyle='#fff';x.font=`900 58px ${F}`;x.fillText(cur.n+'（'+cur.s+'）',P,104);
-  x.font=`400 30px ${F}`;x.fillText([st.who,st.meet].filter(Boolean).join('　')||'得点記録',P,160,W-2*P);
-  x.font=`400 24px ${F}`;x.globalAlpha=.85;x.fillText((st.date||'')+(hand()?'　手動計時換算あり':''),P,206);x.globalAlpha=1;
+  x.fillStyle='#fff';x.font=`900 58px ${F}`;x.fillText(T.imgTitle(gn(cur),gs(cur)),P,104,W-2*P);
+  x.font=`400 30px ${F}`;x.fillText([st.who,st.meet].filter(Boolean).join('　')||T.imgRec,P,160,W-2*P);
+  x.font=`400 24px ${F}`;x.globalAlpha=.85;x.fillText((st.date||'')+(hand()?T.imgHand:''),P,206);x.globalAlpha=1;
   let y=250+62;x.fillStyle='#6d655e';x.font=`400 22px ${F}`;
   const cx={ev:P+50,rec:620,pt:820,cum:W-P};
-  x.textAlign='left';x.fillText('種目',cx.ev,y);x.textAlign='right';x.fillText('記録',cx.rec,y);x.fillText('得点',cx.pt,y);x.fillText('累計',cx.cum,y);
+  x.textAlign='left';x.fillText(T.thEv,cx.ev,y);x.textAlign='right';x.fillText(T.thRec,cx.rec,y);x.fillText(T.thPt,cx.pt,y);x.fillText(T.thCum,cx.cum,y);
   y+=16;x.fillStyle='#17130f';x.fillRect(P,y,W-2*P,3);y+=10;
   R.out.forEach((o,i)=>{
-    if(cur.d1&&(i===0||i===cur.d1)){x.fillStyle='#faf6f2';x.fillRect(P,y,W-2*P,46);x.fillStyle='#6d655e';x.textAlign='left';x.font=`700 22px ${F}`;x.fillText(i?'2日目':'1日目',P+14,y+31);
-      x.textAlign='right';x.fillStyle='#17130f';x.font=`800 30px ${N}`;x.fillText((i?R.sum-R.d1:R.d1)+'点',cx.cum,y+33);y+=52}
+    if(cur.d1&&(i===0||i===cur.d1)){x.fillStyle='#faf6f2';x.fillRect(P,y,W-2*P,46);x.fillStyle='#6d655e';x.textAlign='left';x.font=`700 22px ${F}`;x.fillText(i?T.day2:T.day1,P+14,y+31);
+      x.textAlign='right';x.fillStyle='#17130f';x.font=`800 30px ${N}`;x.fillText(T.pts(i?R.sum-R.d1:R.d1),cx.cum,y+33);y+=52}
     const by=y+RH;x.textAlign='left';x.fillStyle='#a59d95';x.font=`600 26px ${N}`;x.fillText(String(i+1),P+4,by-28);
-    x.fillStyle='#17130f';x.font=`700 30px ${F}`;x.fillText(o.e.n,cx.ev,by-30);
+    x.fillStyle='#17130f';x.font=`700 30px ${F}`;x.fillText(nm(o.e),cx.ev,by-30,cx.rec-cx.ev-190);
     x.fillStyle='#e6ded6';x.fillRect(cx.ev,by-16,300,5);if(o.p){x.fillStyle=cur.c[0];x.fillRect(cx.ev,by-16,Math.min(300,o.p/1200*300),5)}
     x.textAlign='right';const ok=o.v!=null&&!isNaN(o.v);
     x.fillStyle='#17130f';x.font=`600 38px ${N}`;x.fillText(ok?fmtRec(o.e,o.v):'—',cx.rec,by-28);
-    if(o.e.w&&o.w!=null&&!isNaN(o.w)){x.font=`600 22px ${N}`;x.fillStyle=o.w>4?'#b8321f':'#6d655e';x.fillText('風 '+fW(o.w)+(o.w>4?' 非公認':''),cx.rec,by-4)}
+    if(o.e.w&&o.w!=null&&!isNaN(o.w)){x.font=`600 22px ${N}`;x.fillStyle=o.w>4?'#b8321f':'#6d655e';x.fillText(T.windImg+fW(o.w)+(o.w>4?T.nonLegal:''),cx.rec,by-4)}
     x.fillStyle='#17130f';x.font=`800 44px ${N}`;x.fillText(o.p==null?'—':String(o.p),cx.pt,by-26);
     x.fillStyle='#6d655e';x.font=`600 32px ${N}`;x.fillText(o.cum==null?'—':String(o.cum),cx.cum,by-28);
     x.fillStyle='#e6ded6';x.fillRect(P,by-1,W-2*P,1);y=by;
   });
   y+=36;x.fillStyle='#161311';x.beginPath();x.roundRect(P,y,W-2*P,230+(R.tg?150:0),22);x.fill();
-  x.textAlign='left';x.fillStyle='rgba(244,239,230,.75)';x.font=`400 26px ${F}`;x.fillText('総得点',P+36,y+56);
+  x.textAlign='left';x.fillStyle='rgba(244,239,230,.75)';x.font=`400 26px ${F}`;x.fillText(T.total,P+36,y+56);
   x.fillStyle='#ffd23f';x.font=`800 150px ${N}`;x.shadowColor='rgba(255,210,63,.4)';x.shadowBlur=24;x.fillText(String(R.sum),P+32,y+196);x.shadowBlur=0;
-  const tw=x.measureText(String(R.sum)).width;x.font=`600 40px ${N}`;x.fillStyle='rgba(255,210,63,.75)';x.fillText('点',P+44+tw,y+196);
-  if(cur.d1){x.textAlign='right';x.fillStyle='#f4efe6';x.font=`400 24px ${F}`;x.fillText('1日目  '+R.d1+'点',W-P-36,y+130);x.fillText('2日目  '+(R.sum-R.d1)+'点',W-P-36,y+176)}
+  const tw=x.measureText(String(R.sum)).width;x.font=`600 40px ${N}`;x.fillStyle='rgba(255,210,63,.75)';x.fillText(T.ptsU,P+44+tw,y+196);
+  if(cur.d1){x.textAlign='right';x.fillStyle='#f4efe6';x.font=`400 24px ${F}`;x.fillText(T.day1+'  '+T.pts(R.d1),W-P-36,y+130);x.fillText(T.day2+'  '+T.pts(R.sum-R.d1),W-P-36,y+176)}
   if(R.tg){const t=R.tg;let yy=y+248;x.fillStyle='rgba(255,255,255,.2)';x.fillRect(P+36,yy-14,W-2*P-72,2);
-    x.textAlign='left';x.fillStyle='#f4efe6';x.font=`400 26px ${F}`;x.fillText('目標 '+t.g+'点'+(t.miss?'（未入力'+t.miss+'種目は0点）':''),P+36,yy+30);
+    x.textAlign='left';x.fillStyle='#f4efe6';x.font=`400 26px ${F}`;x.fillText(T.imgGoal(t.g,t.miss),P+36,yy+30,W-2*P-72);
     x.font=`700 34px ${F}`;x.fillStyle='#ffd23f';
-    x.fillText(t.r.ok?'最終種目の前に到達済み':t.r.no?'最終種目では届かない得点':t.e.n+' を '+t.r.txt+(t.e.t==='run'?' 以内':' 以上')+'（'+t.P+'点）',P+36,yy+84,W-2*P-72)}
-  x.textAlign='right';x.fillStyle='#a59d95';x.font=`400 18px ${F}`;x.fillText('World Athletics 混成競技得点表の計算式による',W-P,H-28);x.textAlign='left';x.fillStyle=cur.c[0];x.font=`700 20px ${F}`;x.fillText('konseilab.com',P,H-28);
+    x.fillText(t.r.ok?T.imgReached:t.r.no?T.imgCant:T.imgNeed(nm(t.e),t.r.txt,t.e.t==='run',t.P),P+36,yy+84,W-2*P-72)}
+  x.textAlign='right';x.fillStyle='#a59d95';x.font=`400 18px ${F}`;x.fillText(T.imgSrc,W-P,H-28,W-2*P-200);x.textAlign='left';x.fillStyle=cur.c[0];x.font=`700 20px ${F}`;x.fillText('konseilab.com',P,H-28);
   return c;
 }
 let dl=null;try{window.claude?.use?.('downloads').then(d=>{dl=d}).catch(()=>{})}catch(e){}
 let blob=null;
-const fname=()=>[cur.n,st.who,st.date].filter(Boolean).join('_').replace(/[\\/:*?"<>|\s]+/g,'')+'.png';
+const fname=()=>[gn(cur),st.who,st.date].filter(Boolean).join('_').replace(/[\\/:*?"<>|\s]+/g,'')+'.png';
 async function trySave(){
   if(!blob)return;$('msg').textContent='';
-  if(dl){try{await dl.save({filename:fname(),data:blob});$('msg').textContent='画像を保存しました';return true}catch(e){$('msg').textContent=e&&e.code==='declined'?'保存をキャンセルしました':'ここでは保存できません。画像を長押し（右クリック）して保存してください';return false}}
+  if(dl){try{await dl.save({filename:fname(),data:blob});$('msg').textContent=T.saved;return true}catch(e){$('msg').textContent=e&&e.code==='declined'?T.declined:T.noSave;return false}}
   try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname();a.click()}catch(e){}
 }
 $('save').addEventListener('click',async()=>{
   const c=await draw();blob=await new Promise(r=>c.toBlob(r,'image/png'));
-  $('dlgimg').src=c.toDataURL('image/png');$('dlgnote').textContent=dl?'「ダウンロード」で保存できます。画像の長押し（右クリック）でも保存できます。':'画像を長押し（右クリック）して保存してください。';
+  $('dlgimg').src=c.toDataURL('image/png');$('dlgnote').textContent=dl?T.dl1:T.dl2;$('dlgimg').alt=T.imgAlt;
   try{$('dlg').showModal()}catch(e){$('dlg').setAttribute('open','')}
 });
 $('dlgsave').addEventListener('click',trySave);
@@ -293,7 +338,9 @@ load();
 ['who','meet','date'].forEach(k=>{if(st[k])$(k).value=st[k]});
 if(!st.date){const d=new Date();$('date').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');st.date=$('date').value}
 $('hand').checked=!!st.hand;
-setG(st._g||'dec');
+cur=G.find(g=>g.id===st._g)||G[0];
+let l0='ja';try{l0=st.lang||(/^ja/i.test(navigator.language||'ja')?'ja':'en')}catch(e){}
+setL(l0);setG(cur.id);
 }
 </script>
 </body>
