@@ -45,7 +45,7 @@ th:nth-child(2){text-align:left}
 td{padding:8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
 td.ev{text-align:left;font-weight:700}
 td.ev small{display:block;font-weight:400;color:var(--mute);font-size:12px;white-space:nowrap}
-.bar{height:4px;background:var(--line);border-radius:2px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red);width:0;transition:width .3s}
+
 td.pt{font:800 26px "Barlow Condensed",sans-serif;width:72px}
 td.cum{color:var(--mute);font:600 18px "Barlow Condensed",sans-serif;width:72px}
 td.no{color:var(--mute);font:600 16px "Barlow Condensed",sans-serif;width:28px}
@@ -77,7 +77,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .site::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--led)}
 .site:hover{background:var(--red)}.site:focus-visible{outline:3px solid var(--led);outline-offset:2px}
 main{padding-bottom:96px}
-@media(prefers-reduced-motion:reduce){.bar i,header{transition:none}}
+@media(prefers-reduced-motion:reduce){header{transition:none}}
 </style>
 </head>
 <body>
@@ -236,7 +236,7 @@ function rows(){
   cur.ev.forEach((k,i)=>{const e=E[k];
     if(cur.d1&&(i===0||i===cur.d1))h+=`<tr class="day"><td colspan="5">${i===0?T.day1:T.day2}<b id="dsub${i?2:1}"></b></td></tr>`;
     if(i===cur.ev.length-1)gl=`<tr class="goal"><td colspan="5"><div class="goalin"><label for="goal" style="font-weight:700">${T.goal}</label><input id="goal" inputmode="numeric" placeholder="${T.goalPh}" value="${esc(s.goal||'')}"><div class="need" id="need"></div></div></td></tr>`;
-    h+=`<tr><td class="no">${i+1}</td><td class="ev">${nm(e)}<small id="sub${i}">${e.t==='run'?T.sec:'m'}</small><div class="bar"><i id="bar${i}"></i></div></td><td><input class="rec" id="r${i}" data-i="${i}" inputmode="decimal" autocomplete="off" placeholder="${e.ph}" value="${esc(s.rec[i]||'')}" aria-label="${T.recLabel(nm(e))}">${e.w?`<input class="wind" id="w${i}" data-w="${i}" inputmode="decimal" autocomplete="off" placeholder="${T.windPh}" value="${esc(s.wind[i]||'')}" aria-label="${T.windLabel(nm(e))}"><span class="wl" id="wl${i}"></span>`:''}</td><td class="pt num" id="p${i}">–</td><td class="cum" id="c${i}">–</td></tr>`;
+    h+=`<tr><td class="no">${i+1}</td><td class="ev">${nm(e)}<small id="sub${i}">${e.t==='run'?T.sec:'m'}</small></td><td><input class="rec" id="r${i}" data-i="${i}" inputmode="decimal" autocomplete="off" placeholder="${e.ph}" value="${esc(s.rec[i]||'')}" aria-label="${T.recLabel(nm(e))}">${e.w?`<input class="wind" id="w${i}" data-w="${i}" inputmode="decimal" autocomplete="off" placeholder="${T.windPh}" value="${esc(s.wind[i]||'')}" aria-label="${T.windLabel(nm(e))}"><span class="wl" id="wl${i}"></span>`:''}</td><td class="pt num" id="p${i}">–</td><td class="cum" id="c${i}">–</td></tr>`;
   });
   $('rows').innerHTML=h+gl;
 }
@@ -245,7 +245,6 @@ function paint(){
   R.out.forEach((o,i)=>{
     $('p'+i).textContent=o.p==null?'–':o.p;$('c'+i).textContent=o.cum==null?'–':o.cum;
     $('r'+i).classList.toggle('bad',Number.isNaN(o.v));
-    $('bar'+i).style.width=o.p?Math.min(100,o.p/12)+'%':'0';
     if(o.e.w){const l=$('wl'+i),bad=Number.isNaN(o.w);$('w'+i).classList.toggle('bad',bad);l.className='wl'+(bad||o.w>4?' ng':'');l.textContent=bad?T.windBad:o.w==null?T.windUnit:o.w>4?fW(o.w)+T.windOver:fW(o.w)+' m/s'}
     $('sub'+i).textContent=Number.isNaN(o.v)?T.bad:o.v!=null&&o.e.t==='run'&&hand()&&o.e.h?T.conv+fmtT(adj(o.e,o.v)):o.v!=null?fmtRec(o.e,o.v):(o.e.t==='run'?T.sec:'m');
   });
@@ -297,8 +296,8 @@ async function draw(){
     if(cur.d1&&(i===0||i===cur.d1)){x.fillStyle='#faf6f2';x.fillRect(P,y,W-2*P,46);x.fillStyle='#6d655e';x.textAlign='left';x.font=`700 22px ${F}`;x.fillText(i?T.day2:T.day1,P+14,y+31);
       x.textAlign='right';x.fillStyle='#17130f';x.font=`800 30px ${N}`;x.fillText(T.pts(i?R.sum-R.d1:R.d1),cx.cum,y+33);y+=52}
     const by=y+RH;x.textAlign='left';x.fillStyle='#a59d95';x.font=`600 26px ${N}`;x.fillText(String(i+1),P+4,by-28);
-    x.fillStyle='#17130f';x.font=`700 30px ${F}`;x.fillText(nm(o.e),cx.ev,by-30,cx.rec-cx.ev-190);
-    x.fillStyle='#e6ded6';x.fillRect(cx.ev,by-16,300,5);if(o.p){x.fillStyle=cur.c[0];x.fillRect(cx.ev,by-16,Math.min(300,o.p/1200*300),5)}
+    x.fillStyle='#17130f';x.font=`700 30px ${F}`;x.fillText(nm(o.e),cx.ev,by-28,cx.rec-cx.ev-190);
+    
     x.textAlign='right';const ok=o.v!=null&&!isNaN(o.v);
     x.fillStyle='#17130f';x.font=`600 38px ${N}`;x.fillText(ok?fmtRec(o.e,o.v):'—',cx.rec,by-28);
     if(o.e.w&&o.w!=null&&!isNaN(o.w)){x.font=`600 22px ${N}`;x.fillStyle=o.w>4?'#b8321f':'#6d655e';x.fillText(T.windImg+fW(o.w)+(o.w>4?T.nonLegal:''),cx.rec,by-4)}
