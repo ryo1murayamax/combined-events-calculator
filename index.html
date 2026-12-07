@@ -339,5 +339,10 @@ let l0='ja';try{l0=st.lang||(/^ja/i.test(navigator.language||'ja')?'ja':'en')}ca
 setL(l0);setG(cur.id);
 }
 </script>
+<script>
+function _kh(){parent.postMessage({type:'konsei-height',height:document.documentElement.scrollHeight},'*')}
+addEventListener('load',_kh);addEventListener('resize',_kh);
+new ResizeObserver(_kh).observe(document.body);setInterval(_kh,1000);
+</script>
 </body>
 </html>
