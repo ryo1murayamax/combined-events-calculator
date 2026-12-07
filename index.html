@@ -78,6 +78,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .site::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--led)}
 .site:hover{background:var(--red)}.site:focus-visible{outline:3px solid var(--led);outline-offset:2px}
 main{padding-bottom:96px}
+.embed main{padding-bottom:24px}.embed dialog img{max-height:480px;object-fit:contain}.embed .site{display:none}
 @media(prefers-reduced-motion:reduce){header{transition:none}}
 </style>
 </head>
@@ -120,6 +121,7 @@ main{padding-bottom:96px}
 </dialog>
 <a class="site" href="http://konseilab.com/" target="_blank" rel="noopener">konseilab.com</a>
 <script>
+try{const po=(location.ancestorOrigins&&location.ancestorOrigins[0])||document.referrer||'';if(window.self!==window.top&&/konseilab/i.test(po))document.documentElement.classList.add('embed')}catch(e){}
 {
 // 係数 A,B,C  走: A*(B-T)^C（秒） 跳: A*(M-B)^C（cm） 投: A*(D-B)^C（m）
 const E={
@@ -326,7 +328,8 @@ async function trySave(){
 $('save').addEventListener('click',async()=>{
   const c=await draw();blob=await new Promise(r=>c.toBlob(r,'image/png'));
   $('dlgimg').src=c.toDataURL('image/png');$('dlgnote').textContent=dl?T.dl1:T.dl2;$('dlgimg').alt=T.imgAlt;
-  try{$('dlg').showModal()}catch(e){$('dlg').setAttribute('open','')}
+  const d=$('dlg');try{d.showModal()}catch(e){d.setAttribute('open','')}
+  if(document.documentElement.classList.contains('embed')){try{await $('dlgimg').decode()}catch(e){}const by=$('save').getBoundingClientRect().top+scrollY;d.style.position='absolute';d.style.margin='0 auto';d.style.bottom='auto';d.style.top=Math.max(8,by-d.offsetHeight-12)+'px'}
 });
 $('dlgsave').addEventListener('click',trySave);
 $('dlgclose').addEventListener('click',()=>$('dlg').close());
@@ -340,7 +343,7 @@ setL(l0);setG(cur.id);
 }
 </script>
 <script>
-function _kh(){parent.postMessage({type:'konsei-height',height:document.documentElement.scrollHeight},'*')}
+function _kh(){const m=document.querySelector('main');parent.postMessage({type:'konsei-height',height:Math.ceil(m.getBoundingClientRect().bottom+scrollY)},'*')}
 addEventListener('load',_kh);addEventListener('resize',_kh);
 new ResizeObserver(_kh).observe(document.body);setInterval(_kh,1000);
 </script>
