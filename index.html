@@ -17,7 +17,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
 .num{font-family:"Barlow Condensed","Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
-header{transition:background-color .35s;background-color:var(--red);color:#fff;padding:24px max(5vw,16px) 0;background-image:repeating-linear-gradient(90deg,transparent 0 118px,rgba(255,255,255,.13) 118px 120px)}
+header{transition:background-color .35s;background-color:var(--red);color:#fff;padding:24px max(calc((100% - 800px)/2 + 4vw),14px) 0;background-image:repeating-linear-gradient(90deg,transparent 0 118px,rgba(255,255,255,.13) 118px 120px)}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.top h1{flex:1}
 .lang{display:flex;gap:4px;padding:3px;border-radius:999px;background:rgba(0,0,0,.22);flex:none}
 .lang button{font:700 14px "Noto Sans JP",sans-serif;border:0;border-radius:999px;min-height:36px;padding:6px 14px;background:transparent;color:#fff;cursor:pointer}
@@ -30,7 +30,7 @@ header p{margin:0 0 18px;opacity:.85;font-size:14px}
 .tabs button small{display:block;font-weight:400;font-size:12px;opacity:.8}
 .tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
 .tabs button:focus-visible,input:focus-visible,.btn:focus-visible,label:focus-within{outline:3px solid var(--led);outline-offset:2px}
-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:32px;padding:28px max(5vw,16px) 48px;max-width:1240px;margin:0 auto}
+main{padding:28px max(4vw,14px) 48px;max-width:800px;margin:0 auto}
 .meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}
 .meta label,.opt{font-size:13px;color:var(--mute)}
 input{font:16px "Noto Sans JP",sans-serif;width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
@@ -51,18 +51,16 @@ td.cum{color:var(--mute);font:600 18px "Barlow Condensed",sans-serif;width:72px}
 td.no{color:var(--mute);font:600 16px "Barlow Condensed",sans-serif;width:28px}
 tr.day td{background:var(--soft);text-align:left;font-size:13px;font-weight:700;color:var(--mute);padding:6px 8px}
 tr.day b{float:right;font:800 18px "Barlow Condensed",sans-serif;color:var(--ink)}
-tr.goal td{background:light-dark(#fff8dc,#2a2412);text-align:left;border-top:2px solid var(--led);border-bottom:2px solid var(--led)}
+.goalbox{margin-top:14px;padding:12px 14px;border-radius:12px;background:light-dark(#fff8dc,#2a2412);border:2px solid var(--led)}
 .goalin{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
 .goalin input{max-width:150px;font:600 22px "Barlow Condensed",sans-serif;text-align:left}
 .need{font-size:14px}.need strong{font:800 30px "Barlow Condensed",sans-serif;margin:0 4px}
-.side{position:sticky;top:16px;align-self:start;display:grid;gap:14px}
-.board{background:var(--board);color:#f4efe6;border-radius:16px;padding:22px 24px;box-shadow:0 18px 40px -20px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08)}
+.acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}.acts .opt{grid-column:1/-1}
+.board{margin-top:18px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:6px 20px;background:var(--board);color:#f4efe6;border-radius:14px;padding:14px 20px 16px;box-shadow:0 18px 40px -20px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08)}
 .board .lbl{font-size:13px;opacity:.7}
-.total{font:800 clamp(72px,10vw,112px)/1 "Barlow Condensed",sans-serif;color:var(--led);text-shadow:0 0 22px rgba(255,210,63,.35);letter-spacing:.02em}
-.total small{font-size:24px;margin-left:6px;opacity:.7}
-.days{display:flex;gap:18px;margin-top:10px;font-size:13px;opacity:.85}.days b{font:800 22px "Barlow Condensed",sans-serif;color:#fff;margin-left:6px}
-.board .tg{margin-top:16px;padding-top:14px;border-top:1px dashed rgba(255,255,255,.2);font-size:14px}
-.board .tg strong{font:800 34px "Barlow Condensed",sans-serif;color:var(--led);margin:0 4px}
+.total{font:800 clamp(52px,8vw,68px)/1 "Barlow Condensed",sans-serif;color:var(--led);text-shadow:0 0 22px rgba(255,210,63,.35);letter-spacing:.02em}
+.total small{font-size:20px;margin-left:6px;opacity:.7}
+.days{display:flex;gap:18px;font-size:13px;opacity:.85;padding-bottom:4px}.days:empty{display:none}.days b{font:800 22px "Barlow Condensed",sans-serif;color:#fff;margin-left:6px}
 .btn{font:700 16px "Noto Sans JP",sans-serif;min-height:48px;border-radius:10px;border:0;padding:10px 18px;cursor:pointer;background:var(--red);color:#fff;width:100%}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .opt{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.opt input{width:20px;min-height:20px;accent-color:var(--red)}
@@ -71,8 +69,8 @@ tr.goal td{background:light-dark(#fff8dc,#2a2412);text-align:left;border-top:2px
 dialog{border:0;border-radius:14px;padding:16px;max-width:min(560px,94vw);background:var(--bg);color:var(--ink)}
 dialog img{width:100%;border-radius:8px;display:block;margin:10px 0}
 dialog::backdrop{background:rgba(0,0,0,.6)}
-@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}.side{position:static;order:-1}.meta{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.meta label:first-child{grid-column:1/-1}}
-@media(max-width:600px){h1{font-size:23px}.lang button{padding:6px 10px;font-size:13px}input.rec,input.wind{max-width:112px}input.rec{font-size:20px}td{padding:7px 4px}td.pt{font-size:22px;width:52px}td.cum{width:52px;font-size:16px}td.no{display:none}th:first-child{display:none}.total{font-size:76px}}
+@media(max-width:700px){.meta{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.meta label:first-child{grid-column:1/-1}}
+@media(max-width:600px){h1{font-size:23px}.lang button{padding:6px 10px;font-size:13px}input.rec,input.wind{max-width:112px}input.rec{font-size:20px}td{padding:7px 4px}td.pt{font-size:22px;width:52px}td.cum{width:52px;font-size:16px}td.no{display:none}th:first-child{display:none}.total{font-size:56px}.acts{grid-template-columns:minmax(0,1fr)}.need strong{font-size:26px}}
 .site{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:5;display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px 8px 12px;border-radius:999px;background:var(--board);color:#f4efe6;text-decoration:none;font-size:14px;font-weight:700;box-shadow:0 10px 24px -10px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.12)}
 .site::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--led)}
 .site:hover{background:var(--red)}.site:focus-visible{outline:3px solid var(--led);outline-offset:2px}
@@ -97,21 +95,20 @@ main{padding-bottom:96px}
       <thead><tr><th>#</th><th data-t="thEv"></th><th data-t="thRec"></th><th data-t="thPt"></th><th data-t="thCum"></th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
+    <div class="board" aria-live="polite">
+      <div><div class="lbl" id="bname"></div><div class="total num" id="total">0<small>点</small></div></div>
+      <div class="days" id="days"></div>
+    </div>
+    <div class="goalbox" id="goalbox"></div>
+    <div class="acts">
+      <label class="opt"><input type="checkbox" id="hand"><span data-t="hand"></span></label>
+      <button class="btn" id="save" data-t="save"></button>
+      <button class="btn ghost" id="clear" data-t="clear"></button>
+    </div>
+    <p id="msg" role="status"></p>
     <p class="note" style="margin-top:14px" data-t="ex"></p>
     <p class="note" style="margin-top:8px" data-t="src"></p>
   </section>
-  <aside class="side">
-    <div class="board" aria-live="polite">
-      <div class="lbl" id="bname"></div>
-      <div class="total num" id="total">0<small>点</small></div>
-      <div class="days" id="days"></div>
-      <div class="tg" id="btg" hidden></div>
-    </div>
-    <label class="opt"><input type="checkbox" id="hand"><span data-t="hand"></span></label>
-    <button class="btn" id="save" data-t="save"></button>
-    <button class="btn ghost" id="clear" data-t="clear"></button>
-    <p id="msg" role="status"></p>
-  </aside>
 </main>
 <dialog id="dlg">
   <strong data-t="dlgT"></strong>
@@ -235,10 +232,10 @@ function rows(){
   const s=S();let h='',gl='';
   cur.ev.forEach((k,i)=>{const e=E[k];
     if(cur.d1&&(i===0||i===cur.d1))h+=`<tr class="day"><td colspan="5">${i===0?T.day1:T.day2}<b id="dsub${i?2:1}"></b></td></tr>`;
-    if(i===cur.ev.length-1)gl=`<tr class="goal"><td colspan="5"><div class="goalin"><label for="goal" style="font-weight:700">${T.goal}</label><input id="goal" inputmode="numeric" placeholder="${T.goalPh}" value="${esc(s.goal||'')}"><div class="need" id="need"></div></div></td></tr>`;
+    if(i===cur.ev.length-1)gl=`<div class="goalin"><label for="goal" style="font-weight:700">${T.goal}</label><input id="goal" inputmode="numeric" placeholder="${T.goalPh}" value="${esc(s.goal||'')}"><div class="need" id="need"></div></div>`;
     h+=`<tr><td class="no">${i+1}</td><td class="ev">${nm(e)}<small id="sub${i}">${e.t==='run'?T.sec:'m'}</small></td><td><input class="rec" id="r${i}" data-i="${i}" inputmode="decimal" autocomplete="off" placeholder="${e.ph}" value="${esc(s.rec[i]||'')}" aria-label="${T.recLabel(nm(e))}">${e.w?`<input class="wind" id="w${i}" data-w="${i}" inputmode="decimal" autocomplete="off" placeholder="${T.windPh}" value="${esc(s.wind[i]||'')}" aria-label="${T.windLabel(nm(e))}"><span class="wl" id="wl${i}"></span>`:''}</td><td class="pt num" id="p${i}">–</td><td class="cum" id="c${i}">–</td></tr>`;
   });
-  $('rows').innerHTML=h+gl;
+  $('rows').innerHTML=h;$('goalbox').innerHTML=gl;
 }
 function paint(){
   const R=calc();
@@ -251,14 +248,14 @@ function paint(){
   $('total').innerHTML=R.sum+'<small>'+T.ptsU+'</small>';
   $('bname').textContent=T.board(gn(cur),gs(cur));
   if(cur.d1){$('dsub1').textContent=T.pts(R.d1);$('dsub2').textContent=T.pts(R.sum-R.d1);$('days').innerHTML=`<span>${T.day1}<b>${R.d1}</b></span><span>${T.day2}<b>${R.sum-R.d1}</b></span>`}else $('days').innerHTML='';
-  const b=$('btg'),nd=$('need'),t=R.tg;
-  if(!t){b.hidden=true;nd.innerHTML=esc(T.needHint(nm(E[cur.ev.at(-1)])));return}
-  b.hidden=false;let msg;
+  const nd=$('need'),t=R.tg;
+  if(!t){nd.innerHTML=esc(T.needHint(nm(E[cur.ev.at(-1)])));return}
+  let msg;
   if(t.r.ok)msg=T.reached(t.g);
   else if(t.r.no)msg=T.cant(t.P,esc(nm(t.e)));
   else msg=T.needMsg(esc(nm(t.e)),t.r.txt,t.e.t==='run',t.P)+(t.r.hand?T.handNeed(t.r.hand):'');
   const warn=t.miss?`<br><span style="font-size:12px;opacity:.75">${T.miss(t.miss)}</span>`:'';
-  nd.innerHTML=msg+warn;b.innerHTML=T.toGoal(t.g)+msg+warn;
+  nd.innerHTML=msg+warn;
 }
 function setG(id){cur=G.find(g=>g.id===id)||G[0];document.documentElement.style.setProperty('--red',`light-dark(${cur.c[0]},${cur.c[1]})`);st._g=cur.id;keep();tabs();rows();paint()}
 
@@ -270,8 +267,8 @@ function setL(l){L=l==='en'?'en':'ja';T=I[L];st.lang=L;keep();
   $('msg').textContent='';tabs();rows();paint()}
 document.querySelector('.lang').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)setL(b.dataset.l)});
 $('tabs').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)setG(b.dataset.id)});
-$('rows').addEventListener('input',ev=>{const t=ev.target,s=S();if(t.id==='goal')s.goal=t.value;else if(t.dataset.i!=null)s.rec[+t.dataset.i]=t.value;else if(t.dataset.w!=null)s.wind[+t.dataset.w]=t.value;keep();paint()});
-$('rows').addEventListener('keydown',ev=>{if(ev.key!=='Enter')return;const ins=[...document.querySelectorAll('#rows input')],k=ins.indexOf(ev.target);if(ins[k+1])ins[k+1].focus()});
+document.querySelector('main').addEventListener('input',ev=>{const t=ev.target,s=S();if(t.id==='goal')s.goal=t.value;else if(t.dataset.i!=null)s.rec[+t.dataset.i]=t.value;else if(t.dataset.w!=null)s.wind[+t.dataset.w]=t.value;keep();paint()});
+document.querySelector('main').addEventListener('keydown',ev=>{if(ev.key!=='Enter')return;const ins=[...document.querySelectorAll('#rows input,#goal')],k=ins.indexOf(ev.target);if(ins[k+1])ins[k+1].focus()});
 ['who','meet','date'].forEach(k=>$(k).addEventListener('input',()=>{st[k]=$(k).value;keep()}));
 $('hand').addEventListener('change',()=>{st.hand=hand();keep();paint()});
 $('clear').addEventListener('click',()=>{st[cur.id]={rec:[],goal:'',wind:[]};keep();rows();paint();$('msg').textContent=T.cleared(gn(cur))});
