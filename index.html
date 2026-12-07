@@ -343,7 +343,7 @@ setL(l0);setG(cur.id);
 }
 </script>
 <script>
-function _kh(){const m=document.querySelector('main');parent.postMessage({type:'konsei-height',height:Math.ceil(m.getBoundingClientRect().bottom+scrollY)},'*')}
+function _kh(){var m=document.querySelector('main');var h=m?m.offsetTop+m.offsetHeight:document.body.scrollHeight;parent.postMessage({type:'konsei-height',height:h},'*')}
 addEventListener('load',_kh);addEventListener('resize',_kh);
 new ResizeObserver(_kh).observe(document.body);setInterval(_kh,1000);
 </script>
