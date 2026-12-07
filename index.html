@@ -78,6 +78,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .site::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--led)}
 .site:hover{background:var(--red)}.site:focus-visible{outline:3px solid var(--led);outline-offset:2px}
 main{padding-bottom:96px}
+.embed,.embed body{overflow:hidden}
 .embed main{padding-bottom:24px}.embed dialog img{max-height:480px;object-fit:contain}.embed .site{display:none}
 @media(prefers-reduced-motion:reduce){header{transition:none}}
 </style>
@@ -121,7 +122,7 @@ main{padding-bottom:96px}
 </dialog>
 <a class="site" href="http://konseilab.com/" target="_blank" rel="noopener">konseilab.com</a>
 <script>
-try{const po=(location.ancestorOrigins&&location.ancestorOrigins[0])||document.referrer||'';if(window.self!==window.top&&/konseilab/i.test(po))document.documentElement.classList.add('embed')}catch(e){}
+try{const po=(location.ancestorOrigins&&location.ancestorOrigins[0])||document.referrer||'';if((window.self!==window.top&&/konseilab/i.test(po))||new URLSearchParams(location.search).has('embed'))document.documentElement.classList.add('embed')}catch(e){}
 {
 // 係数 A,B,C  走: A*(B-T)^C（秒） 跳: A*(M-B)^C（cm） 投: A*(D-B)^C（m）
 const E={
