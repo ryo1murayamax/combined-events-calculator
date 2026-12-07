@@ -334,7 +334,7 @@ $('dlgclose').addEventListener('click',()=>$('dlg').close());
 load();
 ['who','meet','date'].forEach(k=>{if(st[k])$(k).value=st[k]});
 if(!st.date){const d=new Date();$('date').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');st.date=$('date').value}
-cur=G.find(g=>g.id===st._g)||G[0];
+const _q=new URLSearchParams(location.search).get('g')||location.hash.replace('#','');cur=G.find(g=>g.id===_q)||G.find(g=>g.id===st._g)||G[0];
 let l0='ja';try{l0=st.lang||(/^ja/i.test(navigator.language||'ja')?'ja':'en')}catch(e){}
 setL(l0);setG(cur.id);
 }
